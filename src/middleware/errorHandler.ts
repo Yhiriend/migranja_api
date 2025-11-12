@@ -2,9 +2,9 @@ import { Request, Response, NextFunction } from "express";
 
 export function errorHandler(
   err: Error,
-  req: Request,
+  _: Request,
   res: Response,
-  next: NextFunction
+  __: NextFunction
 ): void {
   console.error("Error:", err);
   console.error("Stack:", err.stack);

@@ -1,10 +1,10 @@
-import { Router } from "express";
+import {IRouter, Router} from "express";
 import { getBatches, createBatch, updateBatch, deleteBatch } from "../controllers/batchController";
 import { authenticateToken } from "../middleware/auth";
 import { validateRequest } from "../validators";
 import { createBatchSchema, updateBatchSchema } from "../validators";
 
-const router = Router();
+const router : IRouter = Router();
 
 router.use(authenticateToken);
 

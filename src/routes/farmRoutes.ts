@@ -1,10 +1,10 @@
-import { Router } from "express";
+import {IRouter, Router} from "express";
 import { getFarms, createFarm, updateFarm, deleteFarm } from "../controllers/farmController";
 import { authenticateToken } from "../middleware/auth";
 import { validateRequest } from "../validators";
 import { createFarmSchema, updateFarmSchema } from "../validators";
 
-const router = Router();
+const router: IRouter = Router();
 
 router.use(authenticateToken);
 

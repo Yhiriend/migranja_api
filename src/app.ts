@@ -34,7 +34,7 @@ app.use("/api/production-records", productionRecordRoutes);
 app.use("/api/notification-rules", notificationRuleRoutes);
 
 // Health check
-app.get("/health", (req, res) => {
+app.get("/health", (_, res) => {
   res.json({ status: "ok", message: "API is running" });
 });
 

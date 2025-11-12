@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type IRouter } from "express";
 import {
   getNotificationRules,
   createNotificationRule,
@@ -9,7 +9,7 @@ import { authenticateToken } from "../middleware/auth";
 import { validateRequest } from "../validators";
 import { createNotificationRuleSchema, updateNotificationRuleSchema } from "../validators";
 
-const router = Router();
+const router : IRouter = Router();
 
 router.use(authenticateToken);
 
