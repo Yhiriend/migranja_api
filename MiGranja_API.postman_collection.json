@@ -1,0 +1,777 @@
+{
+	"info": {
+		"_postman_id": "migranja-api-collection",
+		"name": "MiGranja API",
+		"description": "Colección completa de endpoints para la API de MiGranja - Gestión de granjas avícolas",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{authToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "authToken",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Autenticación",
+			"item": [
+				{
+					"name": "Registrar Usuario",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set(\"userId\", response.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"usuario@example.com\",\n  \"password\": \"contraseña123\",\n  \"name\": \"Nombre Usuario\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"register"
+							]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set(\"authToken\", response.data.token);",
+									"    pm.collectionVariables.set(\"userId\", response.data.user.id);",
+									"    console.log(\"Token guardado: \" + response.data.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"usuario@example.com\",\n  \"password\": \"contraseña123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"login"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Granjas",
+			"item": [
+				{
+					"name": "Listar Granjas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/farms",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"farms"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Granja",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set(\"farmId\", response.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Granja San José\",\n  \"location\": \"Bogotá, Colombia\",\n  \"type\": \"Avícola\",\n  \"capacity\": 5000,\n  \"user_id\": \"{{userId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/farms",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"farms"
+							]
+						}
+					}
+				},
+				{
+					"name": "Actualizar Granja",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{farmId}}\",\n  \"name\": \"Granja San José Actualizada\",\n  \"location\": \"Bogotá, Colombia\",\n  \"type\": \"Avícola\",\n  \"capacity\": 6000,\n  \"user_id\": \"{{userId}}\",\n  \"created_at\": \"2024-01-15T10:30:00Z\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/farms/{{farmId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"farms",
+								"{{farmId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Eliminar Granja",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/farms/{{farmId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"farms",
+								"{{farmId}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Lotes",
+			"item": [
+				{
+					"name": "Listar Lotes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/batches?farmId={{farmId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"batches"
+							],
+							"query": [
+								{
+									"key": "farmId",
+									"value": "{{farmId}}",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Todos los Lotes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/batches",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"batches"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Lote",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set(\"batchId\", response.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"farm_id\": \"{{farmId}}\",\n  \"name\": \"Lote A-2024\",\n  \"initial_count\": 1000,\n  \"start_date\": \"2024-01-01T00:00:00Z\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/batches",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"batches"
+							]
+						}
+					}
+				},
+				{
+					"name": "Actualizar Lote",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{batchId}}\",\n  \"farm_id\": \"{{farmId}}\",\n  \"name\": \"Lote A-2024 Actualizado\",\n  \"initial_count\": 1000,\n  \"current_count\": 950,\n  \"start_date\": \"2024-01-01T00:00:00Z\",\n  \"end_date\": null,\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/batches/{{batchId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"batches",
+								"{{batchId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Eliminar Lote",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/batches/{{batchId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"batches",
+								"{{batchId}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Registros de Producción",
+			"item": [
+				{
+					"name": "Listar Registros",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/production-records?batchId={{batchId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"production-records"
+							],
+							"query": [
+								{
+									"key": "batchId",
+									"value": "{{batchId}}",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Todos los Registros",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/production-records",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"production-records"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Registro - Alimentación",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set(\"recordId\", response.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"batch_id\": \"{{batchId}}\",\n  \"type\": \"feeding\",\n  \"date\": \"2024-01-15T08:00:00Z\",\n  \"feed_kg\": 150.5\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/production-records",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"production-records"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Registro - Peso",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"batch_id\": \"{{batchId}}\",\n  \"type\": \"weight\",\n  \"date\": \"2024-01-15T10:00:00Z\",\n  \"weight_kg\": 2.5\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/production-records",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"production-records"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Registro - Huevos",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"batch_id\": \"{{batchId}}\",\n  \"type\": \"egg\",\n  \"date\": \"2024-01-15T14:00:00Z\",\n  \"egg_count\": 850\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/production-records",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"production-records"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Registro - Vacuna",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"batch_id\": \"{{batchId}}\",\n  \"type\": \"vaccine\",\n  \"date\": \"2024-01-16T09:00:00Z\",\n  \"vaccine_name\": \"Newcastle\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/production-records",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"production-records"
+							]
+						}
+					}
+				},
+				{
+					"name": "Actualizar Registro",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{recordId}}\",\n  \"batch_id\": \"{{batchId}}\",\n  \"type\": \"feeding\",\n  \"date\": \"2024-01-15T08:00:00Z\",\n  \"feed_kg\": 160.0,\n  \"weight_kg\": null,\n  \"egg_count\": null,\n  \"vaccine_name\": null\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/production-records/{{recordId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"production-records",
+								"{{recordId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Eliminar Registro",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/production-records/{{recordId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"production-records",
+								"{{recordId}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Reglas de Notificación",
+			"item": [
+				{
+					"name": "Listar Reglas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/notification-rules?batchId={{batchId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"notification-rules"
+							],
+							"query": [
+								{
+									"key": "batchId",
+									"value": "{{batchId}}",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Todas las Reglas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/notification-rules",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"notification-rules"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Regla - Alimentación",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set(\"ruleId\", response.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"batch_id\": \"{{batchId}}\",\n  \"type\": \"feeding\",\n  \"time\": \"08:00\",\n  \"enabled\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/notification-rules",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"notification-rules"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Regla - Vacunación",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"batch_id\": \"{{batchId}}\",\n  \"type\": \"vaccination\",\n  \"time\": \"09:00\",\n  \"enabled\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/notification-rules",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"notification-rules"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Regla - Recolección de Huevos",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"batch_id\": \"{{batchId}}\",\n  \"type\": \"egg_collection\",\n  \"time\": \"14:00\",\n  \"enabled\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/notification-rules",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"notification-rules"
+							]
+						}
+					}
+				},
+				{
+					"name": "Actualizar Regla",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{ruleId}}\",\n  \"batch_id\": \"{{batchId}}\",\n  \"type\": \"feeding\",\n  \"time\": \"08:30\",\n  \"enabled\": false,\n  \"created_at\": \"2024-01-15T10:30:00Z\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/notification-rules/{{ruleId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"notification-rules",
+								"{{ruleId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Eliminar Regla",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/notification-rules/{{ruleId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"notification-rules",
+								"{{ruleId}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Health Check",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/health",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"health"
+					]
+				}
+			}
+		}
+	]
+}
+

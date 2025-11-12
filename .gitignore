@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+*.sqlite
+*.sqlite3
+*.log
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Firebase credentials
+serviceAccountKey.json
+*-firebase-adminsdk-*.json
+firebase-adminsdk-*.json
+
